@@ -1,0 +1,778 @@
+/* Marbella Collective — Main Stylesheet */
+
+/* ===================================
+   RESET & BASE
+   =================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --white-linen: #FAFAF8;
+    --white-plaster: #F5F3F0;
+    --white-limestone: #EBE8E3;
+    --text-primary: #2A2A2A;
+    --text-secondary: #5A5A5A;
+    --text-meta: #999999;
+    --accent-terracotta: #C4A582;
+    --accent-ochre: #D4A574;
+    --border-subtle: #E8E6E2;
+    
+    /* Typography */
+    --font-serif: 'Crimson Pro', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    /* Spacing System */
+    --space-section: 120px;
+    --space-element: 60px;
+    --space-related: 30px;
+    --space-inline: 16px;
+    
+    /* Transitions */
+    --transition-slow: 400ms cubic-bezier(0.4, 0.0, 0.2, 1);
+    --transition-medium: 300ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    color: var(--text-primary);
+    background: var(--white-linen);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===================================
+   NAVIGATION
+   =================================== */
+
+.navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(250, 250, 248, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 400;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: opacity var(--transition-medium);
+}
+
+.nav-logo:hover {
+    opacity: 0.7;
+}
+
+.nav-links {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    position: relative;
+    transition: color var(--transition-medium);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--text-primary);
+    transition: width var(--transition-slow);
+}
+
+.nav-links a:hover {
+    color: var(--text-primary);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ===================================
+   HERO SECTIONS
+   =================================== */
+
+.hero {
+    padding: 200px 60px var(--space-section);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-related);
+    animation: fadeInUp 1000ms cubic-bezier(0.4, 0.0, 0.2, 1) 200ms both;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 600px;
+    animation: fadeInUp 1000ms cubic-bezier(0.4, 0.0, 0.2, 1) 400ms both;
+}
+
+/* ===================================
+   SECTIONS
+   =================================== */
+
+.section {
+    padding: var(--space-section) 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-alt {
+    background: linear-gradient(to bottom, var(--white-linen) 0%, var(--white-plaster) 100%);
+}
+
+.section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-meta);
+    margin-bottom: var(--space-element);
+    font-weight: 400;
+}
+
+.section-heading {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-related);
+}
+
+.section-intro {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 700px;
+    margin-bottom: var(--space-element);
+}
+
+/* ===================================
+   COLLECTION GRID
+   =================================== */
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.villa-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    animation: fadeInUp 1000ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+.villa-card:nth-child(1) { animation-delay: 600ms; }
+.villa-card:nth-child(2) { animation-delay: 700ms; }
+.villa-card:nth-child(3) { animation-delay: 800ms; }
+.villa-card:nth-child(4) { animation-delay: 900ms; }
+.villa-card:nth-child(5) { animation-delay: 1000ms; }
+.villa-card:nth-child(6) { animation-delay: 1100ms; }
+
+.villa-image-container {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--white-plaster) 0%, var(--white-limestone) 100%);
+    margin-bottom: 20px;
+}
+
+.villa-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity var(--transition-slow);
+}
+
+.villa-card:hover .villa-image {
+    opacity: 0.95;
+}
+
+.villa-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-meta);
+    text-align: center;
+    padding: 40px;
+}
+
+.villa-name {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    transition: color var(--transition-medium);
+}
+
+.villa-card:hover .villa-name {
+    color: var(--text-secondary);
+}
+
+.villa-meta {
+    font-size: 13px;
+    color: var(--text-meta);
+    letter-spacing: 0.02em;
+}
+
+/* ===================================
+   TWO PATHS / CARDS
+   =================================== */
+
+.paths-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.path-card {
+    padding: 60px;
+    background: white;
+    border: 1px solid var(--border-subtle);
+    animation: fadeInUp 1000ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+.paths-grid .path-card:nth-child(1) { animation-delay: 1200ms; }
+.paths-grid .path-card:nth-child(2) { animation-delay: 1300ms; }
+
+.path-title {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+}
+
+.path-description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+/* ===================================
+   VILLA DETAIL PAGE
+   =================================== */
+
+.villa-hero-image {
+    width: 100%;
+    height: 70vh;
+    min-height: 500px;
+    background: linear-gradient(135deg, var(--white-plaster) 0%, var(--white-limestone) 100%);
+    margin-top: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-meta);
+}
+
+.villa-header {
+    padding: var(--space-element) 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.villa-title {
+    font-family: var(--font-serif);
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+}
+
+.villa-metadata {
+    font-size: 18px;
+    color: var(--text-meta);
+    margin-bottom: var(--space-related);
+}
+
+.villa-description {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 700px;
+    font-weight: 300;
+}
+
+.villa-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.gallery-image {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--white-plaster) 0%, var(--white-limestone) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-meta);
+}
+
+.villa-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.detail-group h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-meta);
+    margin-bottom: 16px;
+    font-weight: 400;
+}
+
+.detail-list {
+    font-size: 18px;
+    line-height: 2;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* ===================================
+   CONTENT SECTIONS
+   =================================== */
+
+.content-section {
+    max-width: 800px;
+}
+
+.approach-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin: var(--space-element) 0;
+}
+
+.approach-item h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.approach-item p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.criteria-list {
+    font-size: 18px;
+    line-height: 2;
+    color: var(--text-secondary);
+    margin: var(--space-related) 0;
+    font-weight: 300;
+}
+
+.exclusion-note {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-top: var(--space-related);
+}
+
+/* ===================================
+   FORMS
+   =================================== */
+
+.form-container {
+    max-width: 600px;
+}
+
+.form-intro {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-related);
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-meta);
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--white-plaster);
+    border: 1px solid var(--border-subtle);
+    transition: border-color var(--transition-medium);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--text-secondary);
+}
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.file-upload {
+    border: 1px dashed var(--border-subtle);
+    padding: 40px;
+    text-align: center;
+    background: var(--white-plaster);
+    cursor: pointer;
+    transition: border-color var(--transition-medium);
+}
+
+.file-upload:hover {
+    border-color: var(--text-secondary);
+}
+
+.file-upload-text {
+    font-size: 13px;
+    color: var(--text-meta);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.file-upload input[type="file"] {
+    display: none;
+}
+
+/* ===================================
+   BUTTONS & CTAs
+   =================================== */
+
+.cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 32px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition: all var(--transition-medium);
+    font-weight: 400;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+.btn-primary {
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+}
+
+.btn-primary:hover {
+    background: var(--text-primary);
+    color: var(--white-linen);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.btn-full {
+    width: 100%;
+    text-align: center;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+
+.footer {
+    padding: var(--space-element) 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: var(--space-section);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+}
+
+.footer-column h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-meta);
+    margin-bottom: 16px;
+    font-weight: 400;
+}
+
+.footer-column p,
+.footer-column a {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.footer-column a:hover {
+    color: var(--text-primary);
+}
+
+/* ===================================
+   ANIMATIONS
+   =================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 1000ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+
+@media (max-width: 1024px) {
+    :root {
+        --space-section: 80px;
+        --space-element: 40px;
+    }
+    
+    .nav-container,
+    .hero,
+    .section,
+    .villa-header,
+    .footer {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .villa-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero-title {
+        font-size: 56px;
+    }
+    
+    .villa-title {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --space-section: 60px;
+        --space-element: 30px;
+    }
+    
+    .nav-container,
+    .hero,
+    .section,
+    .villa-header,
+    .footer {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+    
+    .nav-links {
+        gap: 24px;
+    }
+    
+    .nav-links a {
+        font-size: 13px;
+    }
+    
+    .hero {
+        padding-top: 140px;
+    }
+    
+    .hero-title {
+        font-size: 40px;
+    }
+    
+    .hero-subtitle {
+        font-size: 18px;
+    }
+    
+    .villa-title {
+        font-size: 36px;
+    }
+    
+    .section-heading {
+        font-size: 36px;
+    }
+    
+    .collection-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .villa-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .paths-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .path-card {
+        padding: 40px;
+    }
+    
+    .villa-details-grid,
+    .approach-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .villa-hero-image {
+        height: 50vh;
+        min-height: 400px;
+    }
+}
+
+/* ===================================
+   UTILITY CLASSES
+   =================================== */
+
+.text-center {
+    text-align: center;
+}
+
+.mt-large {
+    margin-top: var(--space-section);
+}
+
+.mt-medium {
+    margin-top: var(--space-element);
+}
+
+.mt-small {
+    margin-top: var(--space-related);
+}
+
+.mb-large {
+    margin-bottom: var(--space-section);
+}
+
+.mb-medium {
+    margin-bottom: var(--space-element);
+}
+
+.mb-small {
+    margin-bottom: var(--space-related);
+}
